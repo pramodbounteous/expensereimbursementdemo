@@ -1,0 +1,153 @@
+﻿@{
+    ViewBag.Title = "Expense Management";
+}
+
+<h2>Expense Management</h2>
+
+<div class="row mb-3">
+
+    <div class="col-md-3">
+        <input type="text" id="txtSearch" class="form-control" placeholder="Search title" />
+    </div>
+
+    <div class="col-md-3">
+        <select id="filterType" class="form-control">
+            <option value="">All Types</option>
+            <option value="Travel">Travel</option>
+            <option value="Meal">Meal</option>
+            <option value="Medical">Medical</option>
+            <option value="Fuel">Fuel</option>
+            <option value="Accommodation">Accommodation</option>
+            <option value="Office Supplies">Office Supplies</option>
+            <option value="Other">Other</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <select id="filterStatus" class="form-control">
+            <option value="">All Status</option>
+            <option value="1">Pending</option>
+            <option value="2">Approved</option>
+            <option value="3">Rejected</option>
+        </select>
+    </div>
+
+    <div class="col-md-3">
+        <button id="btnFilter" class="btn btn-info">
+            Filter
+        </button>
+    </div>
+
+</div>
+
+<table class="table table-bordered" id="adminExpenseTable">
+    <thead>
+        <tr>
+            <th>Employee</th>
+            <th>Title</th>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Comment</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+
+@* pagination section *@
+
+<div class="mt-3 d-flex justify-content-between">
+
+    <div>
+        <span id="pageInfo"></span>
+    </div>
+
+    <div>
+        <button id="btnPrev" class="btn btn-secondary btn-sm">
+            Prev
+        </button>
+
+        <button id="btnNext" class="btn btn-secondary btn-sm">
+            Next
+        </button>
+    </div>
+
+</div>
+
+<div class="modal fade" id="approveModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Approve Expense</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="approveId" />
+
+                <div class="form-group">
+                    <label>Comment</label>
+                    <input type="text" id="approveComment" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <label>Adjusted Amount (optional)</label>
+                    <input type="number" id="approveAmount" class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal">
+                    Close
+                </button>
+
+                <button id="btnApproveSave" class="btn btn-success">
+                    Approve
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="rejectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h5 class="modal-title">Reject Expense</h5>
+            </div>
+
+            <div class="modal-body">
+
+                <input type="hidden" id="rejectId" />
+
+                <div class="form-group">
+                    <label>Reason</label>
+                    <input type="text" id="rejectComment" class="form-control" />
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button class="btn btn-secondary" data-dismiss="modal">
+                    Close
+                </button>
+
+                <button id="btnRejectSave" class="btn btn-danger">
+                    Reject
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/view-resources/Views/ExpenseManagement/Index.js" asp-append-version="true"></script>
+}
